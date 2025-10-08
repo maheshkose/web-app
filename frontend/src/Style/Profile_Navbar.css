@@ -1,0 +1,31 @@
+.pro-nav{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    z-index: 0;
+}
+
+.pro-nav .nav-item{
+    width: 100%;
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 12px;
+}
+.pro-nav .nav-item:hover{
+    background-color: rgb(141, 148, 148);
+}
+.pro-nav span{
+    display: block;
+    font-size: 10px;
+}
+.nav-item:hover{
+    .tool{
+        opacity: 0;
+    }
+}

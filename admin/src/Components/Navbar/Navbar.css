@@ -1,0 +1,74 @@
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  /* position: fixed;
+  top: 0px;
+  z-index: 1; */
+  width: 100%;
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+nav div:hover {
+  transform: scale(1.1);
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.home img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.meals svg,
+.profile svg {
+  font-size: 2rem;
+  color: #4caf50;
+}
+
+.meals svg:hover,
+.profile svg:hover {
+  color: #388e3c;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: -1.2rem;
+  right: -1rem;
+  background-color: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.nav-item:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}

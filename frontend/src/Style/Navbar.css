@@ -1,0 +1,102 @@
+nav {
+  width:90vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+nav div:hover {
+  transform: scale(1.1);
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.5rem;
+}
+.logo-image{
+ 
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  background: transparent; 
+}
+.logo-image img{
+   width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+
+.home svg,
+.meals svg,
+.profile svg {
+  font-size: 2rem;
+  color: #4caf50;
+}
+.home svg,
+.meals svg:hover,
+.profile svg:hover {
+  color: #388e3c;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .tooltip {
+  position: absolute;
+  bottom: -1.2rem;
+  right: -1rem;
+  background-color: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 10;
+} */
+
+.nav-tooltip{
+  display: block;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.nav-item:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .tooltip{
+    opacity: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    color: #333;
+  }
+}

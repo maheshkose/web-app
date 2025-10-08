@@ -1,0 +1,30 @@
+
+*{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: 0px;
+}
+html{
+  font-size: 16px;
+  color: black;
+}
+body{
+  color: black;
+}
+.app-page{
+  width: 100vw;
+  height: auto;
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+}
+.navbar-component{
+  grid-column: 1 / span 2;
+
+}
+
+.sidebar-component{
+  grid-column: 1 / span 1;
+}
+.app-component{
+  grid-column: 2 / span 1;
+}

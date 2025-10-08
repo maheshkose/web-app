@@ -1,0 +1,110 @@
+.add-order{
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 2rem;
+    width: 80vw;
+    margin: auto;
+    padding: 2rem;
+    background-color: #fff;
+}
+.total{
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: start;
+    width: 40vw;
+
+}
+.total hr{
+    font-size: 1px solid gray;
+}
+.total p{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom:1px solid gray ;
+    padding:.2rem ;
+}
+
+.order-form {
+  max-width: 40vw;
+  width: 40vw;
+  /* margin: 2rem;
+  padding: 2rem; */
+  /* background-color: #ffffff; */
+  border-radius: 12px;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-form h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.item-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.item-row input {
+  flex: 1;
+}
+
+input,
+select,
+button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #007bff;
+}
+
+button[type="button"] {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+@media (max-width: 600px) {
+  .order-form {
+    padding: 1rem;
+  }
+
+  .item-row {
+    flex-direction: column;
+  }
+}

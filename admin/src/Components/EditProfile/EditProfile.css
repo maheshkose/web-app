@@ -1,0 +1,128 @@
+.edit-profile-page {
+  background-color: #f0f8ff; /* soft blue tone */
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: #faebd7; /* antiquewhite */
+  padding: 2rem;
+  border-radius: 8px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.user-details{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding: 2rem;
+    gap: 2rem;
+}
+.user-details .admin-avatar{
+    width: 12rem;
+    height: 12rem;
+    border: 1px solid black;
+    border-radius: 50%;
+}
+.user-details .admin-avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit:cover ;
+    border-radius: 50%;
+}
+.admin-avatar #avatar {
+    visibility: collapse;
+}
+
+
+
+
+.account-details{
+    padding: 2rem;
+}
+.account-details h2{
+    font-size: 2rem;
+    font-weight: 600;
+    
+}
+.account-details hr{
+    margin:0.5rem 0px;
+}
+.account-details  p{
+    padding: .4rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+.phone input{
+    display: inline;
+    width: auto;
+    background: transparent;
+    border: none;
+    outline: none;
+
+}
+.phone input:hover{
+    background-color: #fff;
+    cursor: pointer;
+}
+.account-details input[type="date"], select{
+    font-size: 1.1rem;
+    padding: .5rem;
+    border: 1px solid gray;
+    border-radius: 4px;
+}
+.name-email-role {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+.name-email-role h1 input {
+  font-size: 1.8rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  color: #222;
+}
+.name-email-role h1 input:hover{
+    cursor: pointer;
+    background: #fff;
+}
+
+.name-email-role p {
+  font-size: 1.2rem;
+  color: #555;
+  margin: 0;
+}
+
+.name-email-role div {
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: default;
+  width: fit-content;
+}
+

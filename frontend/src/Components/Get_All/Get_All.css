@@ -1,0 +1,201 @@
+.css-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  margin: auto;
+  width: 90%;
+  
+}
+
+/* Recipe Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Image Section */
+.img-div {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Details Section */
+.recipe-details {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.recipe-title-rating {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.recipe-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.combind {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-box{
+   display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.info-box p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #555;
+ 
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .css-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding: 1rem;
+  }
+
+  .imgdiv {
+    height: 160px;
+  }
+
+  .recipe-title {
+    font-size: 1rem;
+  }
+
+  .info-box p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .css-container {
+    gap: 1rem;
+    width: 95%;
+    margin: auto;
+  }
+
+  .card {
+    border-radius: 8px;
+  }
+
+  .details {
+    padding: 0.8rem;
+  }
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Buy Button */
+.buy-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.buy-btn:hover {
+  background-color: #218838;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #0069d9;
+}
+
+/* Tooltip */
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: -1.8rem;
+ 
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+.add-to-cart-btn:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 600px) {
+  .css-container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    width: 90%;
+    margin: auto;
+  }
+  .btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buy-btn,
+  .add-to-cart-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,48 @@
+.auth-slider {
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  margin: auto;
+  position: relative;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.slider-wrapper {
+  display: flex;
+  width: 200%; /* Two panels side by side */
+  transition: transform 0.5s ease-in-out;
+}
+
+.slider-panel {
+  width: 50%;
+  padding: 2rem;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+/* Slide to Login */
+.show-login {
+  transform: translateX(0%);
+}
+
+/* Slide to Register */
+.show-register {
+  transform: translateX(-50%);
+}
+
+/* Optional: Button styling */
+.btn {
+  background-color: #007bff;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  margin-top: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}

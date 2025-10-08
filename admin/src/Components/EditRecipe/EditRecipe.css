@@ -1,0 +1,138 @@
+/* 
+
+label{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+
+}
+input{
+    border: none;
+    outline: none;
+    
+}
+.input-img{
+    opacity: 0;
+}
+.input-img-lable{
+    display: flex;
+    justify-content: center;
+}
+.ingredient-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+} */
+
+
+
+/* copilote styles */
+.edit-recipe-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.edit-recipe-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.edit-recipe-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.edit-recipe-form input[type="text"],
+.edit-recipe-form input[type="number"],
+.edit-recipe-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.edit-recipe-form input:focus,
+.edit-recipe-form textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.edit-recipe-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.input-img-lable {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.input-img-lable img {
+  max-width: 180px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input-img {
+  display: block;
+  margin: 0.5rem auto;
+}
+
+fieldset {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 0.5rem;
+  color: #555;
+}
+
+.ingredient-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.ingredient-row input {
+  flex: 1;
+}
+
+button[type="button"],
+button[type="submit"] {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.7rem 1.5rem;
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="button"]:hover,
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}

@@ -1,0 +1,58 @@
+.list-page{
+    width: 100%;
+}
+
+.list-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+.list-container .recipe-card{
+    border: 1px solid green;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.recipe-card .img-div{
+    width: 90%;
+    height: 90%;
+    border-radius: 4px;
+    padding-top: 10%;
+}
+.recipe-card .img-div img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px
+}
+.recipe-card .details{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.details .price-calories-protien{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.buttons{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .8rem;
+}
+.buttons button{
+    padding: .4rem;
+    font-size: 1rem;
+    background-color: green;
+    color: #ffff;
+    border: none;
+    border-radius: 8px;
+    
+}

@@ -1,0 +1,7 @@
+.profile-container{
+    display: grid;
+    grid-template-columns: 1fr 9fr;
+}
+.grid-items{
+    border: 2px solid black;
+}
