@@ -26,7 +26,7 @@ const Get_All = () => {
     if (res?.data?.success) {
       toast.success(res.data.message);
     } else {
-      toast.error(res.response?.data.message);
+      toast.error("loggin first");
     }
   };
   const removeFromCartHandler = async (foodId) => {
@@ -34,20 +34,20 @@ const Get_All = () => {
     if (res?.data?.success) {
       toast.success(res.data.message);
     } else {
-      toast.error(res.response?.data.message);
+      toast.error("loggin first" );
     }
   };
   const getAllHandler = async () => {
     const res = await getAll();
     if (res?.data?.success) {
       setRecipes(res.data.recipes);
-      toast.success(res.data.message);
+      // toast.success(res.data.message);
     } else {
-      toast.error(res.response?.data.message);
+      // toast.error(res.response?.data.message);
     }
   };
    const buyNowHandler = async (id) => {
-    console.log("buy now");
+    // console.log("buy now");
     setitemToBuy({id,quantity:1})
     navigate("/meals/addorder")
   }

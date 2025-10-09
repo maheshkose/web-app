@@ -10,12 +10,17 @@ html{
 }
 body{
   color: black;
+  overflow-x: hidden;
+}
+.app{
+  width: 100vw;
 }
 .app-page{
   width: 100vw;
   height: auto;
   display: grid;
-  grid-template-columns: 3fr 9fr;
+  grid-template-columns: 25vw 74vw;
+  overflow-x: hidden;
 }
 .navbar-component{
   grid-column: 1 / span 2;
@@ -27,4 +32,26 @@ body{
 }
 .app-component{
   grid-column: 2 / span 1;
+}
+
+@media (max-width:480px) {
+  .app-page{
+  
+  grid-template-columns: 100vw;
+ 
+}
+.app-component{
+  grid-column: 1 / span 1;
+  margin-bottom: 200px;
+}
+.sidebar-component{
+  grid-row:3;
+  width: 100vw;
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+  z-index: 998;
+}
+
+
 }

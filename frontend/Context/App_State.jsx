@@ -8,10 +8,12 @@ import { client } from "./client.js";
 const App_State = (props) => {
   const apiUrl = "http://localhost:3000/api";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoggedIn, setisLoggedIn] = useState(false);
   const [flag, setflag] = useState(true);
   const [navNum, setnavNum] = useState(0);
   const [spinner, setSpinner] = useState(true);
   const [cart, setCart] = useState([]);
+   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [itemToBuy, setitemToBuy] = useState({
     id:"",
     quantity:""
@@ -78,8 +80,6 @@ const App_State = (props) => {
   }
 
   //client
-
-  useEffect(() => {
     const clientdetails = async () => {
       try {
         const response = await axios.get(`${apiUrl}/user/clientdetails`, {
@@ -91,8 +91,13 @@ const App_State = (props) => {
         setIsAuthenticated(false);
       }
     };
-    clientdetails();
-  }, [isAuthenticated]);
+  useEffect(() => {
+    const fn = async () => {
+      await clientdetails();
+    }
+    fn();
+    
+  }, []);
 
   const register = async (data) => {
     setSpinner(true);
@@ -247,7 +252,7 @@ useEffect(() => {
         getCart,
         deleteCart,
         getUserOrders,
-        cancelOrder
+        cancelOrder,showProfileMenu, setShowProfileMenu
       }}
     >
       {props.children}

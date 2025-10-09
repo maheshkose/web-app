@@ -8,10 +8,15 @@ import App_Routes from "./Routes/App_Routes";
 import Sidebar from "./Components/Sidebar/Sidebar";
 import { ToastContainer,Bounce } from "react-toastify";
 import Spinner from "./Spinner/Spinner";
+import { useContext } from "react";
+import App_Context from "./Context/App_Context";
+import Login from "./Components/Login/Login";
 const App = () => {
+  const { isAuthenticate,setIsAuthenticate}= useContext(App_Context);
   return (
-    <div>
+    <div className="app">
       <Router>
+        {isAuthenticate? "":<Login/>}
         
         <Spinner/>
         <div className="app-page">

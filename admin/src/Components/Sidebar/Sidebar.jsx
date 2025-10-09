@@ -16,7 +16,7 @@ const Sidebar = () => {
   return (
     <aside className="sidebar">
       {currentState === "Gym" ? (
-        <nav className="nav-links">
+        <nav className="nav-links nav-links-gym">
           <NavLink to="/" activeClassName="active">
             <FaChartBar /> Dashboard
           </NavLink>

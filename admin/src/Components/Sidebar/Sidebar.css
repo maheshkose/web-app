@@ -1,14 +1,12 @@
 .sidebar {
-  width: 240px;
   background-color: #4caf50;
   color: #fff;
   height: auto;
   padding: 1rem;
   /* position: fixed; 
   z-index: 1; */
-  
 }
-.nav-links{
+.nav-links {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -25,6 +23,7 @@
 
 .nav-links a {
   display: flex;
+
   align-items: center;
   padding: 0.75rem;
   color: #ccc;
@@ -40,4 +39,24 @@
 
 .nav-links svg {
   margin-right: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .nav-links a {
+    flex-direction: column;
+    font-size: 0.8rem;
+  }
+  .nav-links {
+    flex-direction: row;
+  }
+  .nav-links svg {
+    font-size: 2rem;
+  }
+  .nav-links-gym {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    overflow-x: auto;
+  }
 }

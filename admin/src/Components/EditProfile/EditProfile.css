@@ -50,7 +50,11 @@
     visibility: collapse;
 }
 
-
+@media (max-width:480px) {
+  .user-details{
+    flex-direction: column;
+  }
+}
 
 
 .account-details{

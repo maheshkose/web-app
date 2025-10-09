@@ -144,7 +144,7 @@ export const logoutAdmin = catchAsyncError(async (req, res, next) => {
 export const logoutClient = catchAsyncError(async (req, res, next) => {
   res
     .status(200)
-    .cookie("ClientToken", "", { httpOnly: true, expires: new Date(Date.now()) })
+    .cookie("clientToken", "", { httpOnly: true, expires: new Date(Date.now()) })
     .json({
       success:true,
       message:"client logOut Successful"

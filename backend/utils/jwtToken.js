@@ -20,8 +20,7 @@ export const generateToken = (user, message, statusCode, res) => {
   }).json({
     success:true,
     message,
-    safeUser,
-    token
+    safeUser
 
   });
 };

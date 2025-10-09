@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import Register from "../Components/Register";
 import Login from "../Components/Login";
 import App_context from "../../Context/App_context";
@@ -8,11 +8,12 @@ import ClientProfile from "../Components/Client_profile";
 import Slider from "../Components/Slider";
 
 const Profile = () => {
-  const { isAuthenticated, setIsAuthenticated } = useContext(App_context);
+  const { isAuthenticated, setIsAuthenticated ,showProfileMenu, setShowProfileMenu } = useContext(App_context);
+   
   return (
     <>
       {isAuthenticated ? (
-        <div className="profile-container">
+        <div className="profile-container-p" onClick={()=>{showProfileMenu ? setShowProfileMenu(false):""}}>
           <div className="profile-nav grid-items">
             <Profile_Navbar />
           </div>

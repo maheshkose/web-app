@@ -45,7 +45,7 @@ const AddOrderByCart = () => {
           toast.success(response.data.message);
           navigate('/orders')
         } else {
-          toast.error(response?.response?.data?.message);
+          toast.error(response?.response?.data?.message === "Client is not authenticated" ?"Login First":response?.response?.data?.message);
         }
       } 
 

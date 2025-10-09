@@ -75,10 +75,14 @@ const Home = () => {
         <div className="footer-links">
           <Link to="/meals">Meals</Link>
           <Link to="/profile">Profile</Link>
-          <Link to="/contact">Contact</Link>
         </div>
+        <div className="contact">
+
         <p>Follow us: <a href="https://instagram.com/gymbeyondmuscles" target="_blank">Instagram</a></p>
+        <p>contact : +91-9301386086</p>
+        <p>Emial : gymbeyondmuscles@gmail.com</p>
         <p className="motto">Empowering You Beyond Muscles</p>
+        </div>
       </footer>
 
     </div>

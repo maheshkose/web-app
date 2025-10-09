@@ -10,7 +10,9 @@ import Appointments from "./ClientPofile/Appointments";
 import Personal_info from "./ClientPofile/Personal_info";
 
 const ClientProfile = () => {
-  const { client, navNum, setnavNum } = useContext(App_context);
+  const { client, navNum, setnavNum,showProfileMenu, setShowProfileMenu } = useContext(App_context);
+  console.log('setShowProfileMenu',showProfileMenu);
+  
 
   // useEffect(() => {
   //   console.log(navNum);
@@ -50,7 +52,8 @@ const ClientProfile = () => {
             <li key={idx}>{item}</li>
           ))}
         </ul>
-        <button className="explore-btn">Explore More</button>
+        <button className="explore-btn" onClick={()=>{setShowProfileMenu(true);console.log("cllicked");
+        }}>Explore More</button>
       </div>
     </div>
   );

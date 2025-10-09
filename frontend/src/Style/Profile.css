@@ -1,7 +1,22 @@
-.profile-container{
-    display: grid;
-    grid-template-columns: 1fr 9fr;
+.profile-container-p {
+  display: grid;
+  grid-template-columns: 1fr 9fr;
+  width: 95vw;
+  margin: auto;
 }
-.grid-items{
-    border: 2px solid black;
+.grid-items {
+  width: 100%;
+  border: 2px solid black;
+}
+@media (max-width: 480px) {
+  .profile-container-p {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 95vw;
+    margin: auto;
+  }
+  .grid-items {
+    width: 100%;
+    border: none;
+  }
 }

@@ -1,12 +1,14 @@
 import React, { useState } from 'react'
 import App_Context from './App_Context'
 import axios from "axios";
+import { useEffect } from 'react';
 
 
 const App_State = (props) => {
   const [currentState, setcurrentState] = useState("Gym");//"Gym""Meal"
 const [recipeById, setRecipeById] = useState({});
 const [spinner, setSpinner] = useState(false);
+const [isAuthenticate, setIsAuthenticate] = useState(false);
   const apiUrl = 'http://localhost:3000/api';
   //recipe functions
 
@@ -127,6 +129,7 @@ const [spinner, setSpinner] = useState(false);
       const response = await axios.post(`${apiUrl}/user/admin/login`,data,{
         withCredentials:true
       })
+      setIsAuthenticate(true);
       return response;
     } catch (error) {
       return error
@@ -141,8 +144,24 @@ const [spinner, setSpinner] = useState(false);
       const response = await axios.get(`${apiUrl}/user/admin/logout`,{
         withCredentials:true
       })
+      setIsAuthenticate(false)
       return response;
     } catch (error) {
+      return error
+    }finally{
+      setSpinner(false)
+    }
+  }
+   const getAdminDetails = async () => {
+    setSpinner(true)
+    try {
+      const response = await axios.get(`${apiUrl}/user/admindetails`,{
+        withCredentials:true
+      })
+     setIsAuthenticate(true);
+      return response;
+    } catch (error) {
+      setIsAuthenticate(false);
       return error
     }finally{
       setSpinner(false)
@@ -227,9 +246,13 @@ const [spinner, setSpinner] = useState(false);
     }
   }
 
+  useEffect(() => {
+    getAdminDetails();
+  }, [])
+  
   
   const contextValues = {
-    currentState, setcurrentState,addRecipe,getAllRecipe,getRecipeById,editRecipeById,deleteRecipeById,recipeById, setRecipeById,spinner, setSpinner,register,login,logout,admin,editAdminPreferences,editAdmindetails,getAllOrders,getOrderById,updateOrderStatus
+    currentState, setcurrentState,addRecipe,getAllRecipe,getRecipeById,editRecipeById,deleteRecipeById,recipeById, setRecipeById,spinner, setSpinner,register,login,logout,admin,editAdminPreferences,editAdmindetails,getAllOrders,getOrderById,updateOrderStatus,isAuthenticate,setIsAuthenticate
   }
   return (
     <App_Context.Provider value={contextValues}>{props.children}</App_Context.Provider>
