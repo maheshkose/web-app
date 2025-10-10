@@ -13,6 +13,7 @@ const EditRecipe = ({recipe}) => {
     price: recipe.price,
     imgUrl: null,
     instructions: recipe.instructions,
+    details:"",
     macros: {
       carbohydrates: recipe.macros?.carbohydrates,
       fats: recipe.macros?.fat,
@@ -111,7 +112,15 @@ const EditRecipe = ({recipe}) => {
             onChange={handleChange}
           />
         </label>
-
+<label>
+          Details:
+          <input
+            type="text"
+            name="details"
+            value={data.details}
+            onChange={handleChange}
+          />
+        </label>
         <label>
           Calories:
           <input
@@ -189,7 +198,7 @@ const EditRecipe = ({recipe}) => {
                 placeholder="Quantity"
                 value={ingredient.qty}
                 onChange={(e) =>
-                  handleIngredientChange(index, "quantity", e.target.value)
+                  handleIngredientChange(index, "qty", e.target.value)
                 }
               />
             </div>

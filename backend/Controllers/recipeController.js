@@ -119,6 +119,7 @@ export const editRecipe = catchAsyncError(async (req, res, next) => {
     title,
     instructions,
     ingredients,
+    details,
     macros,
     calories,
     price
@@ -157,6 +158,7 @@ export const editRecipe = catchAsyncError(async (req, res, next) => {
     {
       title,
       instructions,
+      details,
       ingredients: parsedIngredients,
       macros: parsedMacros,
       calories,
