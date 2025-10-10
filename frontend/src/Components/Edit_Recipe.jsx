@@ -5,7 +5,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import App_context from "../../Context/App_context";
 import { useContext } from "react";
-import '../Style/Edit_Recipe.css'
+import '../Style/Edit_recipe.css'
 
 const Edit_Recipe = () => {
   const { id } = useParams();
