@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react'
-import './login.css'
+import './Login.css'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import App_Context from '../../Context/App_Context'
 import { toast } from 'react-toastify'
