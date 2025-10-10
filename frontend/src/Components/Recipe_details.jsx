@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import { useContext } from "react";
 import App_context from "../../Context/App_context";
 import { FaRupeeSign } from "react-icons/fa";
-import "../Style/Recipe_details.css";
+import "../Style/Recipe_Details.css";
 import { FaCartPlus } from "react-icons/fa6";
 import { TiMinus } from "react-icons/ti";
 import { MdAdd } from "react-icons/md";
