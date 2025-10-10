@@ -6,7 +6,8 @@ import { toast } from "react-toastify";
 import { client } from "./client.js";
 
 const App_State = (props) => {
-  const apiUrl = "http://localhost:3000/api";
+  // const apiUrl = "http://localhost:3000/api";
+  const apiUrl = "https://web-app-dypx.onrender.com/api";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoggedIn, setisLoggedIn] = useState(false);
   const [flag, setflag] = useState(true);

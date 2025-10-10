@@ -12,11 +12,11 @@ export const generateToken = (user, message, statusCode, res) => {
     ),
     httpOnly: true,
     //localhost
-    secure:false,
-    sameSite:"lax"
-    //production 
-    // secure:true,
-    // sameSite:"none"
+    // secure:false,
+    // sameSite:"lax"
+    // production 
+    secure:true,
+    sameSite:"none"
   }).json({
     success:true,
     message,

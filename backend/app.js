@@ -42,7 +42,12 @@ app.use(
 );
 
 //router 
-
+app.get('/',async (req,res) => {
+    res.status(200).json({
+        success:true,
+        message:"web app backend is live"
+    })
+});
 app.use('/api/meals/recipe',recipeRouter);
 app.use('/api/user',userRouter);
 app.use('/api/client',router);

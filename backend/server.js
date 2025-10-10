@@ -9,4 +9,4 @@ cloudinary.v2.config({
     api_key:process.env.CLOUDINARY_API_KEY,
     api_secret:process.env.CLOUDINARY_API_SECRET,
 });
-app.listen(port,()=>console.log(`server is running on port ${port}`));
+app.listen(port,()=>console.log(`server is running on port http://localhost:${port}`));
