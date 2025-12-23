@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./CakeScene.css";
+import "./Cakescene.css";
 
 export default function CakeScene({ onNext }) {
   const [candlesOff, setCandlesOff] = useState(false);

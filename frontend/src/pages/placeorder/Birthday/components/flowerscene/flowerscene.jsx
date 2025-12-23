@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./FlowerScene.css";
+import "./flowerscene.css";
 // import flower from "../../../../../assets/public/images/flower.jpg";
 
 

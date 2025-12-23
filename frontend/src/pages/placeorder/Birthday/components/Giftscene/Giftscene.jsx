@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./GiftScene.css";
+import "./Giftscene.css";
 
 export default function GiftScene() {
   const [open, setOpen] = useState(false);
