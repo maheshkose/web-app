@@ -38,55 +38,50 @@
 
 
 import mongoose from "mongoose";
-
-const clientSchema = new mongoose.Schema({
+import { progressSchema } from "./progress.js";
+export const clientSchema = new mongoose.Schema({
   personalInfo: {
-    name: { type: String },
+    name: { type: String,default:"name" },
     avatarUrl: { type: String, default: "/default-avatar.png" },
-    age: { type: Number },
-    gender: { type: String, enum: ["Male", "Female", "Other"] },
-    height: { type: Number }, // in cm
-    weight: { type: Number }, // in kg
-    idealWeight:{type: Number},
+    age: { type: Number, default:100 },
+    gender: { type: String, enum: ["Male", "Female", "Other"],default:'Male' },
+    height: { type: Number, default:100 }, // in cm
+    weight: { type: Number, default:100 }, // in kg
+    idealWeight:{type: Number, default:100},
+    targetWeight:{type: Number, default:100},
     activityLevel: {
       type: String,
       enum: ["Sedentary", "Light", "Moderate", "Active", "Very Active"],
+      default:"Moderate"
     },
   },
 
   fitnessGoals: {
-    goal: { type: String }, // e.g. Lean Muscle Gain
-    goalType: { type: String }, // e.g. Muscle Gain
-    target: { type: String }, // e.g. "72 kg"
-    timeline: { type: String }, // e.g. "3 months"
-    motivation: { type: String },
+    goal: { type: String, default:"be healthy" }, // e.g. Lean Muscle Gain
+    goalType: { type: String, default:"be healthy" }, // e.g. Muscle Gain
+    target: { type: String, default:"weight kg" }, // e.g. "72 kg"
+    timeline: { type: String, default:"to be set" }, // e.g. "3 months"
+    motivation: { type: String, default:"be healthy" },
   },
 
   mealPlan: {
-    name: { type: String },
-    calories: { type: Number },
-    protein: { type: Number },
-    carbs: { type: Number },
-    fats: { type: Number },
+    name: { type: String,default:"name" },
+    calories: { type: Number, default:0 },
+    protein: { type: Number,default:0 },
+    carbs: { type: Number ,default:0},
+    fats: { type: Number ,default:0},
   },
 
-  progressTracker: {
-    weightTrend: { type: String }, // e.g. "68 → 70 kg"
-    workouts: { type: Number, default: 0 },
-    beforeAfter: {
-      before: { type: String },
-      after: { type: String },
-    },
-  },
+  progressTracker:{type:progressSchema, default:{}},
 
   appointments: [
     {
-      date: { type: String },
-      doctor: { type: String },
+      date: { type: String , default:"be healthy"},
+      doctor: { type: String , default:"be healthy"},
     },
   ],
 
-  feed: [{ type: String }], // motivational quotes
+  feed: [{ type: String, default:"be healthy" }], // motivational quotes
 
 }, { timestamps: true });
 

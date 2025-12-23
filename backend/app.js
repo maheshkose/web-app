@@ -12,6 +12,7 @@ import router from "./Routes/ClientRoutes.js";
 import adminRouter from "./Routes/adminRoutes.js";
 import orderRouter from "./Routes/ordersRoute.js";
 import cartRouter from "./Routes/CartRoutes.js";
+import logWorkoutRouter from "./Routes/logworkout.js";
 
 const app = express();
 
@@ -54,6 +55,7 @@ app.use('/api/client',router);
 app.use('/api/admin',adminRouter);
 app.use('/api/order',orderRouter);
 app.use('/api/cart',cartRouter);
+app.use('/api/logworkout',logWorkoutRouter);
 
 //errorMiddleware
 app.use(errorMiddleware);

@@ -4,14 +4,16 @@ import App_Context from '../../../Context/App_Context';
 import { useContext } from 'react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
+import OrderCard from '../../../Components/OrderCard/OrderCard';
 
 const Orders = () => {
   const {getAllOrders, getOrderById, updateOrderStatus} = useContext(App_Context);
   const [orders, setOrders] = useState([]);
+  const [reMount, setReMount] = useState(false);
 
   React.useEffect(() => {
     getAllOrdersHandler();
-  }, []);
+  }, [reMount]);
 
   const getAllOrdersHandler = async () => {
     const res = await getAllOrders();
@@ -24,7 +26,17 @@ const Orders = () => {
   }
 
   return (
-    <div>Orders</div>
+    <div className="orders-container">
+      {orders && orders.length != 0 ? (
+        orders?.map((order) => (
+          <div className="order-card" key={order._id}>
+            <OrderCard order={order} setReMount={setReMount} reMount={reMount} />
+          </div>
+        ))
+      ) : (
+        <> <p>No Orders found</p></>
+      )}
+      </div>
   )
 }
 

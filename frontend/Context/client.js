@@ -5,10 +5,11 @@ export const client = {
   gender: "Male",
   height: 175,
   weight: 68,
+  idealWeight:68,
   activityLevel: "Moderate",
   goal: "Lean Muscle Gain",
   goalType: "Muscle Gain",
-  target: "72 kg",
+  targetWeight: 72,
   timeline: "3 months",
   motivation: "Strong body, sharp mind.",
   mealPlan: {

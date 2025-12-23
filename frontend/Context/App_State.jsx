@@ -6,12 +6,14 @@ import { toast } from "react-toastify";
 import { client } from "./client.js";
 
 const App_State = (props) => {
-  // const apiUrl = "http://localhost:3000/api";
-  const apiUrl = "https://web-app-dypx.onrender.com/api";
+  const apiUrl = "http://localhost:3000/api";
+  // const apiUrl = "https://web-app-dypx.onrender.com/api";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setuser] = useState({});
+  
   const [isLoggedIn, setisLoggedIn] = useState(false);
   const [flag, setflag] = useState(true);
-  const [navNum, setnavNum] = useState(0);
+  const [navNum, setnavNum] = useState(1);
   const [spinner, setSpinner] = useState(true);
   const [cart, setCart] = useState([]);
    const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -87,6 +89,9 @@ const App_State = (props) => {
           withCredentials: true,
           headers: { "Content-Type": "application/json" },
         });
+        setuser(response?.data?.user);
+        console.log('user',response?.data?.user);
+        
         setIsAuthenticated(true);
       } catch (error) {
         setIsAuthenticated(false);
@@ -143,6 +148,120 @@ const App_State = (props) => {
         headers: { "Content-Type": "application/json" },
       });
 
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+  const changeProfileImage = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/updateProfileImage`,data ,{
+        withCredentials: true,
+      });
+      console.log("changeProfileImage",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+  const editPersonalprofileImage = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/updateProfileImage`,data ,{
+        withCredentials: true,
+      });
+      console.log("editPersonalInfo",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+  const editPersonalInfo = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/updatePersonalInfo`,data ,{
+        withCredentials: true,
+      });
+      console.log("updatePersonalInfo",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+
+    const updateFitnessGoals = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/updateFitnessGoals`,data ,{
+        withCredentials: true,
+      });
+      console.log("updateFitnessGoals",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+      const addFitnessGoals = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/addFitnessGoals`,data ,{
+        withCredentials: true,
+      });
+      console.log("addFitnessGoals",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+
+      const logWorkout = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.post(`${apiUrl}/logworkout/logworkout`,data ,{
+        withCredentials: true,
+      });
+      console.log("logworkout",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+      const getLogWorkoutsOfClient = async (data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.get(`${apiUrl}/logworkout/getLogWorkoutsOfClient`,{
+        withCredentials: true,
+      });
+      console.log("getLogWorkoutsOfClient",response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+     const getLogWorkoutByDate = async (date) => {
+    setSpinner(true);
+    try {
+      const response = await axios.get(`${apiUrl}/logworkout//getLogWorkoutByDate/${date}`,{
+        withCredentials: true,
+      });
+      console.log("/getLogWorkoutByDate/:date",response)
       return response;
     } catch (error) {
       return error;
@@ -224,6 +343,24 @@ const App_State = (props) => {
     }
   }
 
+
+  //progress tracker updates
+
+const editProgressTracker = async (route,data) => {
+    setSpinner(true);
+    try {
+      const response = await axios.put(`${apiUrl}/client/${route}`,data ,{
+        withCredentials: true,
+      });
+      console.log(`${route}`,response)
+      return response;
+    } catch (error) {
+      return error;
+    } finally {
+      setSpinner(false);
+    }
+  };
+
 useEffect(() => {
   getCart();
 }, [])
@@ -253,7 +390,17 @@ useEffect(() => {
         getCart,
         deleteCart,
         getUserOrders,
-        cancelOrder,showProfileMenu, setShowProfileMenu
+        cancelOrder,showProfileMenu, setShowProfileMenu,
+        user,
+        clientdetails,
+        changeProfileImage,
+        editPersonalInfo,
+        updateFitnessGoals,
+        addFitnessGoals,
+        logWorkout,
+        getLogWorkoutsOfClient,
+        getLogWorkoutByDate,
+        editProgressTracker,
       }}
     >
       {props.children}

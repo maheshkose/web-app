@@ -9,8 +9,8 @@ const App_State = (props) => {
 const [recipeById, setRecipeById] = useState({});
 const [spinner, setSpinner] = useState(false);
 const [isAuthenticate, setIsAuthenticate] = useState(false);
-  // const apiUrl = 'http://localhost:3000/api';
-  const apiUrl = 'https://web-app-dypx.onrender.com/api';
+  const apiUrl = 'http://localhost:3000/api';
+  // const apiUrl = 'https://web-app-dypx.onrender.com/api';
   //recipe functions
 
   const admin = {

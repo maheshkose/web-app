@@ -1,5 +1,6 @@
 nav {
   width:90vw;
+  margin: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -118,4 +119,5 @@ nav a {
     z-index: 0;
     color: #333;
   }
+
 }

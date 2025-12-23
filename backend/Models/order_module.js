@@ -37,8 +37,8 @@ const orderSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["Food Processing", "On The Way", "Delivered", "Cancelled"],
-      default: "Food Processing",
+      enum: ["Order Processing","Order Confiremed","Food Processing", "On The Way", "Delivered", "Cancelled"],
+      default: "Order Processing",
     },
     date: {
       type: Date,

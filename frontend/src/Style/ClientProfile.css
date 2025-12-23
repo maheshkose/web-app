@@ -125,3 +125,22 @@
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   object-fit: cover;
 }
+.change-profile-img{
+  position: relative;
+}
+.change-profile-img input{
+  display: none;
+}
+.change-profile-img label{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: .1rem;
+  right: 2px;
+  z-index: 3;
+}
+.change-profile-img svg{
+  font-size: 2rem;
+  color: #08bd6e;
+}

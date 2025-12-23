@@ -11,6 +11,7 @@ const Login = () => {
     setIsAuthenticated,
     flag,
     setflag,
+    clientdetails
   } = useContext(App_context);
 
   const [email, setEmail] = useState("");
@@ -38,7 +39,7 @@ const Login = () => {
         setSuccess("Login successful!");
         setEmail("");
         setPassword("");
-        setIsAuthenticated(true);
+        await clientdetails();
       }else{
         toast.error(response?.response?.data?.message || "Loggin failed")
       }

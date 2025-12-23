@@ -1,0 +1,200 @@
+/* Full screen romantic background */
+.flower-scene {
+  height: 80vh;
+  width: 80vw;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Floating petals container */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Petals */
+.petal {
+  position: absolute;
+  top: -10%;
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 182, 193, 0.85);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  animation: fall linear infinite;
+}
+
+/* Randomize animation */
+.petal:nth-child(odd) {
+  animation-duration: 7s;
+}
+.petal:nth-child(even) {
+  animation-duration: 5s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Bouquet wrapper */
+.flower-bouquet {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  z-index: 2;
+  animation: fadeUp 2s ease forwards;
+}
+
+/* Flower card */
+.flower {
+  animation: bloom 2.2s ease  forwards;
+}
+@keyframes bloom {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  100%{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Flower image */
+.flower img {
+  width: 60vw;
+  max-width: 70vw;
+  opacity: 0;
+  transform: scale(0.2) translateY(40px);
+  animation: bloomImage 2.2s ease forwards;
+  border-radius: 15px;
+}
+
+/* Bloom animation */
+@keyframes bloomImage {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Wish box */
+.wish-box {
+  
+  padding: 18px 20px;
+  border-radius: 18px;
+  width: 88%;
+  max-width: 320px;
+  text-align: center;
+  animation: fadeUp 2s ease forwards;
+  z-index: 2;
+}
+
+/* Heading */
+.wish-box h1 {
+  font-size: 1.4rem;
+  color: #c9184a;
+  margin-bottom: 8px;
+}
+
+/* Text */
+.wish-box p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.45;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accept-it {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+/* Button */
+.accept-btn {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: heartbeat 1.5s infinite;
+}
+
+/* Hover / tap effect */
+.accept-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 6px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 📱 Mobile optimization */
+@media (max-width: 380px) {
+  .accept-btn {
+    font-size: 0.95rem;
+    padding: 12px 22px;
+  }
+}
+
+/* 📱 Small mobile optimization */
+@media (max-width: 380px) {
+  .flower img {
+    width: 95px;
+  }
+
+  .wish-box h1 {
+    font-size: 1.25rem;
+  }
+
+  .wish-box p {
+    font-size: 0.9rem;
+  }
+}

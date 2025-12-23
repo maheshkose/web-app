@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 import adminSchema from "./adminModel.js";
+import { clientSchema } from "./clientSchema.js";
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -32,6 +33,10 @@ const userSchema = new mongoose.Schema({
   },
   adminDetails:{
     type:adminSchema,
+    default:{}
+  },
+  client:{
+    type:clientSchema,
     default:{}
   }
 },

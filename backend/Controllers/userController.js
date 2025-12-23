@@ -19,7 +19,7 @@ export const registerAdmin = catchAsyncError(async (req,res,next) => {
     }
 
     const hashPass = await bcrypt.hash(password,10);
-    user = await User.create({name, email,password:hashPass,role:"admin"});
+    user = await User.create({name, email,password:hashPass,role:"admin",client:null});
 
     res.status(200).json({
         success:true,
@@ -40,11 +40,11 @@ export const registerClient = catchAsyncError(async (req,res,next) => {
     }
 
     const hashPass = await bcrypt.hash(password,10);
-    user = await User.create({name, email,password:hashPass,role:"client"});
+    user = await User.create({name, email,password:hashPass,role:"client",adminDetails:null});
 
     res.status(200).json({
         success:true,
-        message:"Admin Registered successfully",
+        message:"User Registered successfully",
         user:{name,email}
     });
 });
@@ -114,7 +114,7 @@ export const clientDetails = catchAsyncError(async (req,res,next) => {
     res.status(200).json({
         success:true,
         message:"User details fetched successfully",
-        safeuser
+        user:safeuser
     })
 })
 export const adminDetails = catchAsyncError(async (req,res,next) => {

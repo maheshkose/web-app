@@ -16,17 +16,21 @@ import AddOrderByCart from "./pages/placeorder/AddOrderByCart";
 import Orders from "./pages/Orders/Orders";
 import Gototop from "./Components/GotoTop/Gototop";
 import './App.css'
+import LogWorkout from "./Components/ClientPofile/LogWorkout/LogWorkout";
+import Workouts from "./Components/ClientPofile/workouts/Workouts";
+import Birthday from "./pages/placeorder/Birthday/Birthday";
 const App = () => {
 
   return (
     <div className="app">
       <Router>
        
-        <Navbar />
+        {/* <Navbar />
         <Gototop />
-           <Spinner />
+           <Spinner /> */}
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Birthday />} />
+          {/* <Route path="/" element={<Home />} />
           <Route path="/meals" element={<Meals />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/meals/addrecipe" element={<RecipeForm />} />
@@ -36,6 +40,9 @@ const App = () => {
           <Route path="/meals/addorderbycart" element={<AddOrderByCart />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/logworkout" element={<LogWorkout />} />
+          <Route path="/workouts" element={<Workouts />} /> */}
+
         </Routes>
         <ToastContainer
           position="top-right"
